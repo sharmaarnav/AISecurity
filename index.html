@@ -1,210 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>AI Security Layers — AISecurity.arnav.au</title>
-<meta name="description" content="A complete layer-by-layer guide to securing AI systems — hardware to governance. Risks, mitigations, and real-world examples.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Security Layers: How to Secure AI from Hardware to Governance</title>
+<meta name="description" content="A practical guide to securing the AI stack in 11 layers, with 44 risks, the controls for each, and 45 real incidents and studies.">
+<link rel="canonical" href="https://aisecurity.arnav.au/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Security Layers">
+<meta property="og:title" content="AI Security Layers: How to Secure AI from Hardware to Governance">
+<meta property="og:description" content="A practical guide to securing the AI stack in 11 layers, with 44 risks, the controls for each, and 45 real incidents and studies.">
+<meta property="og:url" content="https://aisecurity.arnav.au/">
+<meta property="og:image" content="https://aisecurity.arnav.au/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"AI Security Layers","url":"https://aisecurity.arnav.au/","author":{"@type":"Person","name":"Arnav Sharma","url":"https://arnav.au/"}}]}</script>
 </head>
 <body>
-
-<div id="prog"></div>
-
-<div id="sOv" class="search-ov" role="dialog" aria-modal="true">
-  <button id="sClose" class="s-close">✕</button>
-  <div class="s-box"><input id="sInput" type="text" placeholder="Search layers… (press / anytime)"></div>
-  <div id="sRes" class="s-res"></div>
-</div>
-
-<div id="mobMenu" class="mob-menu">
-  <button id="mobClose" class="mob-close">✕</button>
-  <p class="sb-title" style="padding-left:0;margin-top:4px">Jump to Layer</p>
-  <ul class="mob-list">
-    <li><a href="hardware.html"><span class="mob-dot" style="background:#ef4444"></span>01 — Hardware</a></li>
-    <li><a href="firmware.html"><span class="mob-dot" style="background:#f97316"></span>02 — Firmware / BIOS</a></li>
-    <li><a href="os.html"><span class="mob-dot" style="background:#eab308"></span>03 — Operating System</a></li>
-    <li><a href="virt.html"><span class="mob-dot" style="background:#22c55e"></span>04 — Virtualization &amp; Containers</a></li>
-    <li><a href="net.html"><span class="mob-dot" style="background:#06b6d4"></span>05 — Network &amp; Infrastructure</a></li>
-    <li><a href="data.html"><span class="mob-dot" style="background:#3b82f6"></span>06 — Data Pipeline</a></li>
-    <li><a href="train.html"><span class="mob-dot" style="background:#6366f1"></span>07 — Model Training</a></li>
-    <li><a href="infer.html"><span class="mob-dot" style="background:#a855f7"></span>08 — Model Inference</a></li>
-    <li><a href="app.html"><span class="mob-dot" style="background:#ec4899"></span>09 — Application &amp; API</a></li>
-    <li><a href="iam.html"><span class="mob-dot" style="background:#14b8a6"></span>10 — Identity &amp; Access</a></li>
-    <li><a href="gov.html"><span class="mob-dot" style="background:#f59e0b"></span>11 — Governance &amp; Ethics</a></li>
-  </ul>
-</div>
-
-<nav class="nav">
-  <a href="index.html" class="nav-brand">
-    <div class="ico">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-    </div>
-    <span class="name">AI <span>Security</span> Layers</span>
-  </a>
-  <div class="nav-chips">
-    <a href="hardware.html" class="chip" data-layer="hardware" style="--lc:#ef4444"><span class="dot" style="background:#ef4444"></span>Hardware</a>
-    <a href="firmware.html" class="chip" data-layer="firmware" style="--lc:#f97316"><span class="dot" style="background:#f97316"></span>Firmware</a>
-    <a href="os.html"       class="chip" data-layer="os"       style="--lc:#eab308"><span class="dot" style="background:#eab308"></span>OS</a>
-    <a href="virt.html"     class="chip" data-layer="virt"     style="--lc:#22c55e"><span class="dot" style="background:#22c55e"></span>Virtualization</a>
-    <a href="net.html"      class="chip" data-layer="net"      style="--lc:#06b6d4"><span class="dot" style="background:#06b6d4"></span>Network</a>
-    <a href="data.html"     class="chip" data-layer="data"     style="--lc:#3b82f6"><span class="dot" style="background:#3b82f6"></span>Data</a>
-    <a href="train.html"    class="chip" data-layer="train"    style="--lc:#6366f1"><span class="dot" style="background:#6366f1"></span>Training</a>
-    <a href="infer.html"    class="chip" data-layer="infer"    style="--lc:#a855f7"><span class="dot" style="background:#a855f7"></span>Inference</a>
-    <a href="app.html"      class="chip" data-layer="app"      style="--lc:#ec4899"><span class="dot" style="background:#ec4899"></span>Application</a>
-    <a href="iam.html"      class="chip" data-layer="iam"      style="--lc:#14b8a6"><span class="dot" style="background:#14b8a6"></span>Identity</a>
-    <a href="gov.html"      class="chip" data-layer="gov"      style="--lc:#f59e0b"><span class="dot" style="background:#f59e0b"></span>Governance</a>
-  </div>
-  <button id="sToggle" class="nav-btn" title="Search (/)">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-  </button>
-  <button id="burger" class="nav-btn burger">
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-  </button>
-</nav>
-
-<section class="hero">
-  <div class="hero-bg"></div><div class="hero-grid"></div>
-  <div class="hero-inner">
-    <div class="hero-badge">
-      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      Comprehensive AI Security Reference
-    </div>
-    <h1>Securing <span class="ac">AI</span>: Every Layer,<br>Every Risk, Every Fix</h1>
-    <p class="hero-sub">From physical hardware to governance frameworks — explore every security risk across the AI stack, with real-world breaches and actionable mitigations.</p>
-    <div class="stats">
-      <div><span class="stat-n">11</span><span class="stat-l">Layers</span></div>
-      <div><span class="stat-n">45+</span><span class="stat-l">Security Risks</span></div>
-      <div><span class="stat-n">50+</span><span class="stat-l">Mitigations</span></div>
-      <div><span class="stat-n">30+</span><span class="stat-l">Real Breaches</span></div>
-    </div>
-    <div class="stack">
-      <a href="gov.html"      class="stack-row" style="background:#f59e0b22;--lc:#f59e0b"><span class="sn">11 — Governance &amp; Ethics</span><span class="si">Top</span></a>
-      <a href="iam.html"      class="stack-row" style="background:#14b8a622;--lc:#14b8a6"><span class="sn">10 — Identity &amp; Access</span><span class="si">IAM</span></a>
-      <a href="app.html"      class="stack-row" style="background:#ec489922;--lc:#ec4899"><span class="sn">09 — Application &amp; API</span><span class="si">App</span></a>
-      <a href="infer.html"    class="stack-row" style="background:#a855f722;--lc:#a855f7"><span class="sn">08 — Model Inference</span><span class="si">Infer</span></a>
-      <a href="train.html"    class="stack-row" style="background:#6366f122;--lc:#6366f1"><span class="sn">07 — Model Training</span><span class="si">Train</span></a>
-      <a href="data.html"     class="stack-row" style="background:#3b82f622;--lc:#3b82f6"><span class="sn">06 — Data Pipeline</span><span class="si">Data</span></a>
-      <a href="net.html"      class="stack-row" style="background:#06b6d422;--lc:#06b6d4"><span class="sn">05 — Network &amp; Infrastructure</span><span class="si">Net</span></a>
-      <a href="virt.html"     class="stack-row" style="background:#22c55e22;--lc:#22c55e"><span class="sn">04 — Virtualization &amp; Containers</span><span class="si">Virt</span></a>
-      <a href="os.html"       class="stack-row" style="background:#eab30822;--lc:#eab308"><span class="sn">03 — Operating System</span><span class="si">OS</span></a>
-      <a href="firmware.html" class="stack-row" style="background:#f9731622;--lc:#f97316"><span class="sn">02 — Firmware / BIOS</span><span class="si">FW</span></a>
-      <a href="hardware.html" class="stack-row" style="background:#ef444422;--lc:#ef4444"><span class="sn">01 — Hardware</span><span class="si">Bottom</span></a>
-    </div>
-    <div class="hero-btns">
-      <a href="hardware.html" class="btn-p">Start from Hardware ↓</a>
-      <a href="infer.html"    class="btn-s">Jump to Inference</a>
-    </div>
-  </div>
-</section>
-
-<section class="lc-section">
-  <h2>Explore All 11 Security Layers</h2>
-  <div class="lc-grid">
-    <a href="hardware.html" class="lc-card" style="--lc:#ef4444">
-      <div class="lc-card-top"><span class="lc-num">01</span><span class="lc-icon">⚙️</span><span class="lc-name">Hardware</span></div>
-      <p class="lc-desc">Physical chips, GPUs, TPUs &amp; AI accelerators — supply chain trojans, side-channel attacks, cold boot &amp; debug interface risks.</p>
-      <span class="lc-arrow">Explore →</span>
-    </a>
-    <a href="firmware.html" class="lc-card" style="--lc:#f97316">
-      <div class="lc-card-top"><span class="lc-num">02</span><span class="lc-icon">💾</span><span class="lc-name">Firmware / BIOS</span></div>
-      <p class="lc-desc">UEFI, BMC &amp; GPU firmware — BIOS rootkits, insecure updates, BMC vulnerabilities &amp; Secure Boot bypass.</p>
-      <span class="lc-arrow">Explore →</span>
-    </a>
-    <a href="os.html" class="lc-card" style="--lc:#eab308">
-      <div class="lc-card-top"><span class="lc-num">03</span><span class="lc-icon">🖥️</span><span class="lc-name">Operating System</span></div>
-      <p class="lc-desc">Kernel, AI runtimes &amp; Python dependencies — privilege escalation, exposed Jupyter notebooks &amp; supply chain attacks.</p>
-      <span class="lc-arrow">Explore →</span>
-    </a>
-    <a href="virt.html" class="lc-card" style="--lc:#22c55e">
-      <div class="lc-card-top"><span class="lc-num">04</span><span class="lc-icon">📦</span><span class="lc-name">Virtualization &amp; Containers</span></div>
-      <p class="lc-desc">Docker, Kubernetes &amp; VM escape — container escapes, cluster takeovers, insecure AI images &amp; hypervisor CVEs.</p>
-      <span class="lc-arrow">Explore →</span>
-    </a>
-    <a href="net.html" class="lc-card" style="--lc:#06b6d4">
-      <div class="lc-card-top"><span class="lc-num">05</span><span class="lc-icon">🌐</span><span class="lc-name">Network &amp; Infrastructure</span></div>
-      <p class="lc-desc">Traffic, TLS, API gateway &amp; segmentation — MITM attacks, AI API key theft, DDoS on inference &amp; lateral movement.</p>
-      <span class="lc-arrow">Explore →</span>
-    </a>
-    <a href="data.html" class="lc-card" style="--lc:#3b82f6">
-      <div class="lc-card-top"><span class="lc-num">06</span><span class="lc-icon">🗄️</span><span class="lc-name">Data Pipeline</span></div>
-      <p class="lc-desc">Training data collection &amp; storage — data poisoning, privacy leakage, supply chain compromise &amp; dataset theft.</p>
-      <span class="lc-arrow">Explore →</span>
-    </a>
-    <a href="train.html" class="lc-card" style="--lc:#6366f1">
-      <div class="lc-card-top"><span class="lc-num">07</span><span class="lc-icon">🧠</span><span class="lc-name">Model Training</span></div>
-      <p class="lc-desc">The training process — backdoor/trojan attacks, membership inference, malicious pre-trained models &amp; FL gradient leakage.</p>
-      <span class="lc-arrow">Explore →</span>
-    </a>
-    <a href="infer.html" class="lc-card" style="--lc:#a855f7">
-      <div class="lc-card-top"><span class="lc-num">08</span><span class="lc-icon">⚡</span><span class="lc-name">Model Inference</span></div>
-      <p class="lc-desc">Adversarial inputs, prompt injection, model extraction &amp; LLM jailbreaking — the widest attack surface in AI today.</p>
-      <span class="lc-arrow">Explore →</span>
-    </a>
-    <a href="app.html" class="lc-card" style="--lc:#ec4899">
-      <div class="lc-card-top"><span class="lc-num">09</span><span class="lc-icon">🔌</span><span class="lc-name">Application &amp; API</span></div>
-      <p class="lc-desc">LLM integrations, OWASP AI Top 10 — excessive agent permissions, API key theft, plugin vulnerabilities &amp; AI code risks.</p>
-      <span class="lc-arrow">Explore →</span>
-    </a>
-    <a href="iam.html" class="lc-card" style="--lc:#14b8a6">
-      <div class="lc-card-top"><span class="lc-num">10</span><span class="lc-icon">🔑</span><span class="lc-name">Identity &amp; Access</span></div>
-      <p class="lc-desc">AuthN/Z, secrets &amp; RBAC — deepfake authentication bypass, AI-powered credential attacks &amp; synthetic identity fraud.</p>
-      <span class="lc-arrow">Explore →</span>
-    </a>
-    <a href="gov.html" class="lc-card" style="--lc:#f59e0b">
-      <div class="lc-card-top"><span class="lc-num">11</span><span class="lc-icon">⚖️</span><span class="lc-name">Governance &amp; Ethics</span></div>
-      <p class="lc-desc">Compliance, bias &amp; regulation — AI bias &amp; discrimination, EU AI Act, black-box liability &amp; model drift.</p>
-      <span class="lc-arrow">Explore →</span>
-    </a>
-  </div>
-</section>
-
-<footer>
-  <div class="foot-in">
-    <div class="foot-g">
-      <div class="foot-brand">
-        <div class="bn">🛡️ AI Security Layers</div>
-        <p>A comprehensive layer-by-layer guide to securing AI systems — from physical hardware to governance frameworks. Covering 11 layers, 45+ risks, 50+ mitigations, and 30+ real-world examples.</p>
-        <p style="margin-top:10px;color:var(--tx3);font-size:.78rem">Built for security professionals, AI engineers, researchers, and anyone building or deploying AI systems responsibly.</p>
-      </div>
-      <div class="foot-col">
-        <h4>All Layers</h4>
-        <ul class="foot-links">
-          <li><a href="hardware.html">01 — Hardware</a></li>
-          <li><a href="firmware.html">02 — Firmware / BIOS</a></li>
-          <li><a href="os.html">03 — Operating System</a></li>
-          <li><a href="virt.html">04 — Virtualization</a></li>
-          <li><a href="net.html">05 — Network</a></li>
-          <li><a href="data.html">06 — Data Pipeline</a></li>
-          <li><a href="train.html">07 — Model Training</a></li>
-          <li><a href="infer.html">08 — Model Inference</a></li>
-          <li><a href="app.html">09 — Application / API</a></li>
-          <li><a href="iam.html">10 — Identity &amp; Access</a></li>
-          <li><a href="gov.html">11 — Governance &amp; Ethics</a></li>
-        </ul>
-      </div>
-      <div class="foot-col">
-        <h4>Key Resources</h4>
-        <ul class="foot-links">
-          <li><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener">OWASP Top 10 for LLMs</a></li>
-          <li><a href="https://www.nist.gov/artificial-intelligence/ai-risk-management-framework" target="_blank" rel="noopener">NIST AI RMF</a></li>
-          <li><a href="https://digital-strategy.ec.europa.eu/en/policies/european-approach-artificial-intelligence" target="_blank" rel="noopener">EU AI Act</a></li>
-          <li><a href="https://atlas.mitre.org/" target="_blank" rel="noopener">MITRE ATLAS</a></li>
-          <li><a href="https://aisecrisks.arnav.au" target="_blank" rel="noopener">AI Security Risks (arnav.au)</a></li>
-          <li><a href="https://csrc.nist.gov/publications/detail/sp/800-218/final" target="_blank" rel="noopener">NIST SP 800-218</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-btm">
-      <p>© 2026 AISecurity.arnav.au — Educational resource on AI security.</p>
-      <p>Part of <a href="https://arnav.au" target="_blank" rel="noopener">arnav.au</a></p>
-    </div>
-  </div>
-</footer>
-
-<script src="assets/js/main.js"></script>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="./">AI Security Layers <small>by Arnav Sharma</small></a>
+<nav class="site-nav" aria-label="Main"><a href="./" aria-current="page">Layers</a><a href="incidents.html">Incidents</a><a href="checklist.html">Checklist</a></nav>
+<button class="theme-btn" type="button" hidden>Dark mode</button>
+</div></header>
+<main id="main"><div class="wrap">
+<h1>How to secure an AI system, layer by layer</h1>
+<p class="lede">An AI system is only as safe as its weakest layer. This guide covers 11 of them, from the GPU to governance, with the main risks, what to do about them and what has gone wrong before.</p>
+<div class="table-scroll"><table class="stack"><thead><tr><th scope="col">Layer</th><th scope="col">Covers</th><th scope="col">Main risks</th></tr></thead><tbody>
+<tr><th scope="row"><a href="gov.html">11. Governance and ethics</a></th><td>Regulation, bias, explainability and drift</td><td><a href="gov.html#bias-and-discrimination">Bias and discrimination</a>, <a href="gov.html#breaking-ai-and-privacy-rules">Breaking AI and privacy rules</a></td></tr>
+<tr><th scope="row"><a href="iam.html">10. Identity and access</a></th><td>Deepfakes, voice cloning and agent identities</td><td><a href="iam.html#deepfakes-that-pass-checks">Deepfakes that pass checks</a>, <a href="iam.html#impersonation-at-scale">Impersonation at scale</a></td></tr>
+<tr><th scope="row"><a href="app.html">9. Application and API</a></th><td>Agents, tools, plugins and AI-written code</td><td><a href="app.html#agents-with-too-much-access">Agents with too much access</a>, <a href="app.html#malicious-or-weak-tools">Malicious or weak tools</a></td></tr>
+<tr><th scope="row"><a href="infer.html">8. Model inference</a></th><td>Prompt injection, jailbreaks, evasion and extraction</td><td><a href="infer.html#prompt-injection">Prompt injection</a>, <a href="infer.html#adversarial-examples">Adversarial examples</a></td></tr>
+<tr><th scope="row"><a href="train.html">7. Model training</a></th><td>Backdoors, pre-trained models and federated learning</td><td><a href="train.html#backdoored-models">Backdoored models</a>, <a href="train.html#malicious-pre-trained-models">Malicious pre-trained models</a></td></tr>
+<tr><th scope="row"><a href="data.html">6. Data pipeline</a></th><td>Collection, storage, labelling and data quality</td><td><a href="data.html#data-poisoning">Data poisoning</a>, <a href="data.html#personal-data-in-training-sets">Personal data in training sets</a></td></tr>
+<tr><th scope="row"><a href="net.html">5. Network and infrastructure</a></th><td>API traffic, keys, rate limits and segmentation</td><td><a href="net.html#stolen-ai-api-keys">Stolen AI API keys</a>, <a href="net.html#interception-of-ai-traffic">Interception of AI traffic</a></td></tr>
+<tr><th scope="row"><a href="virt.html">4. Virtualization and containers</a></th><td>Containers, Kubernetes, GPU sharing and hypervisors</td><td><a href="virt.html#container-escape">Container escape</a>, <a href="virt.html#kubernetes-takeover">Kubernetes takeover</a></td></tr>
+<tr><th scope="row"><a href="os.html">3. Operating system</a></th><td>Kernel, GPU drivers, notebooks and Python packages</td><td><a href="os.html#privilege-escalation">Privilege escalation</a>, <a href="os.html#exposed-notebooks-and-ai-services">Exposed notebooks and AI services</a></td></tr>
+<tr><th scope="row"><a href="firmware.html">2. Firmware and BIOS</a></th><td>UEFI, Secure Boot, BMC and GPU firmware</td><td><a href="firmware.html#uefi-rootkits">UEFI rootkits</a>, <a href="firmware.html#bmc-flaws">BMC flaws</a></td></tr>
+<tr><th scope="row"><a href="hardware.html">1. Hardware</a></th><td>GPUs, accelerators, memory and debug ports</td><td><a href="hardware.html#tampered-or-counterfeit-hardware">Tampered or counterfeit hardware</a>, <a href="hardware.html#side-channel-attacks">Side-channel attacks</a></td></tr>
+</tbody></table></div>
+<div class="two"><div class="read">
+<h2>Where to start</h2>
+<p>If you use a hosted model, the provider looks after most of layers 1 to 7. Start with <a href="infer.html">model inference</a>, <a href="app.html">application and API</a> and <a href="iam.html">identity and access</a>, because those stay your job.</p>
+<p>If you run or train your own models, begin at the bottom. An exposed notebook or an unpatched management controller undoes the work above it.</p>
+<p>The <a href="checklist.html">checklist</a> puts every control on one page that you can print. For risks mapped to OWASP, MITRE ATLAS and NIST, see <a href="https://aisecrisks.arnav.au/">AI Security Risks</a>.</p>
+</div><aside class="side"><h2>Recent incidents</h2><ul><li><a href="hardware.html#tee-fail">TEE.fail</a></li><li><a href="firmware.html#ami-megarac-attacks-cve-2024-54085">AMI MegaRAC attacks (CVE-2024-54085)</a></li><li><a href="virt.html#nvidiascape-cve-2025-23266">NVIDIAScape (CVE-2025-23266)</a></li><li><a href="net.html#whisper-leak">Whisper Leak</a></li><li><a href="data.html#250-documents-are-enough">250 documents are enough</a></li><li><a href="infer.html#echoleak-cve-2025-32711">EchoLeak (CVE-2025-32711)</a></li><li><a href="app.html#postmark-mcp">postmark-mcp</a></li><li><a href="iam.html#salesloft-drift-tokens">Salesloft Drift tokens</a></li></ul></aside></div>
+</div></main>
+<footer class="site-foot"><div class="wrap foot-grid">
+<div><p>AI Security Layers is a free guide by <a href="https://arnav.au/">Arnav Sharma</a>, a cybersecurity architect. Content last checked on 27 December 2026.</p><p>Severity is a general guide. Your own exposure and data decide what comes first.</p></div>
+<div><h2>More tools from arnav.au</h2><ul><li><a href="https://cybercerts.arnav.au/">CyberCerts</a>: cybersecurity certifications</li><li><a href="https://cloudcerts.arnav.au/">CloudCerts</a>: Azure, AWS and Google Cloud exams</li><li><a href="https://aisecrisks.arnav.au/">AI Security Risks</a>: AI risk register mapped to frameworks</li><li><a href="https://learnai.arnav.au/">Learn AI</a>: AI explained, with a glossary</li><li><a href="https://secframe.arnav.au/">SecFrame</a>: security framework explorer</li><li><a href="https://secpolicy.arnav.au/">SecPolicy</a>: security policy templates</li><li><a href="https://secposture.arnav.au/">SecPosture</a>: security posture self-assessment</li></ul></div>
+</div></footer>
 </body>
 </html>
